@@ -44,9 +44,16 @@ export default function Home() {
                   </span>
                 </Link>
                 
-                <button className="px-8 py-4 border-2 border-blue-300 text-blue-100 hover:bg-blue-600 hover:border-blue-600 rounded-xl transition-all duration-300 font-semibold text-lg">
-                  ดูแคตตาล็อก
-                </button>
+                <Link
+                  href="/login"
+                  className="px-8 py-4 border-2 border-blue-300 text-blue-100 hover:bg-blue-600 hover:border-blue-600 rounded-xl transition-all duration-300 font-semibold text-lg"
+                >
+                  เข้าสู่ระบบ
+                </Link>
+
+                <Link href="/register" className="px-8 py-4 text-blue-200 hover:text-white transition-colors duration-300 font-semibold text-lg">
+                  สมัครสมาชิก
+                </Link>
               </div>
             </div>
             
@@ -148,10 +155,10 @@ export default function Home() {
             </Link>
             
             <Link
-              href="/products/add"
+              href="/register"
               className="px-10 py-4 border-2 border-white text-white hover:bg-white hover:text-blue-600 rounded-xl transition-all duration-300 font-bold text-lg"
             >
-              เป็นพาร์ทเนอร์
+              สมัครสมาชิก
             </Link>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
@@ -39,13 +40,25 @@ async function seedProduct() {
 }
 
 async function seedUser() {
-    await prisma.user.create({
-        data : {
-            name: "T-Dat",
-            email: "Teedat2546@gmail.com",
-            password: "25462510Td",
-        }
-    })
+    console.log("Seeding admin user...");
+    const adminUsername = 'admin';
+    const plainPassword = 'password123'; // <-- แนะนำให้เปลี่ยนเป็นรหัสผ่านที่คาดเดายาก
+
+    // 1. เข้ารหัสผ่าน
+    const hashedPassword = await bcrypt.hash(plainPassword, 10);
+
+    // 2. ใช้ upsert เพื่อสร้าง user ถ้ายังไม่มี หรืออัปเดตถ้ามีอยู่แล้ว
+    await prisma.user.upsert({
+        where: { username: adminUsername },
+        update: {}, // ไม่ต้องทำอะไรถ้าเจอ user นี้แล้ว
+        create: {
+            username: adminUsername,
+            name: 'Administrator',
+            password: hashedPassword,
+            role: 'admin', // 3. กำหนด role เป็น 'admin'
+        },
+    });
+    console.log(`Admin user '${adminUsername}' has been created/verified.`);
 }
 
 async function seedCategory() {
@@ -60,12 +73,10 @@ async function seedCategory() {
 
 
 async function main() {
-
-    await seedProduct();
-    // await seedUser();
+    // รันฟังก์ชัน seed ตามลำดับ
     // await seedCategory();
-
-
+    // await seedProduct();
+    await seedUser();
     console.log(" Seeded data successfully!");
 }
 
